@@ -116,6 +116,16 @@ html{scroll-behavior:auto}
 .code{overflow-x:auto;margin:12px 0 0;padding:14px 16px;border-radius:10px;background:rgba(2,5,14,.72);border:1px solid var(--line);font:.74rem/1.65 var(--mono);color:#c9d6ea;white-space:pre;tab-size:4}
 .code .k{color:#b79cff}.code .s{color:#7ff3ff}.code .c{color:#6b7b95}
 #orbit{touch-action:manipulation}
+
+/* ===== PORTRAIT HERO + CORE HALO ===== */
+.hero{overflow:hidden}
+.hero-visual{--pw:clamp(220px,calc((100svh - 250px)*.8),330px);position:relative;display:grid;place-items:center;min-height:calc(var(--pw)*1.28 + 30px)}
+.hero-grid>div:first-child{position:relative;z-index:2}
+.hero-visual #orbit{position:absolute;left:50%;top:50%;width:calc(var(--pw)*1.95);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);opacity:.9;pointer-events:none;z-index:0}
+.portrait{position:relative;z-index:1;margin:0;width:var(--pw);display:flex;flex-direction:column;align-items:center;gap:12px}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:1108/1420;object-fit:cover;object-position:center top;border-radius:18px;border:1px solid rgba(0,229,255,.35);background:#080d18;box-shadow:0 0 38px rgba(0,229,255,.12),0 18px 50px rgba(0,0,0,.5);cursor:pointer}
+.portrait figcaption{font:.64rem var(--mono);letter-spacing:.06em;color:var(--muted);text-align:center}
+@media(max-width:700px){.hero-visual{--pw:min(250px,66vw);min-height:calc(var(--pw)*1.28 + 60px)}.hero-visual #orbit{width:calc(var(--pw)*1.8)}}
 </style>
 </head>
 <body>
@@ -136,9 +146,9 @@ html{scroll-behavior:auto}
 <p class="hero-copy">I build software and explore intelligent systems — from AI-powered applications and backend services to experiments in secure language design.</p>
 <div class="hero-actions"><a class="btn primary" href="#projects">EXPLORE PROJECTS ↗</a><a class="btn secondary" href="#about">ABOUT ME</a><a class="btn secondary" href="assets/documents/Mamidi_Nitesh_Resume_2026.pdf" download>DOWNLOAD RESUME</a></div>
 <div class="socials"><a href="https://github.com/nithesh3-code" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/in/nithesh-mamidi-503142417/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a></div>
-</div><div class="visual" aria-label="Abstract neural network visual"><canvas id="orbit" aria-hidden="true"></canvas></div></div></section>
+</div><div class="visual hero-visual" id="heroVisual"><canvas id="orbit" aria-hidden="true"></canvas><figure class="portrait" id="portrait"><img src="assets/images/profile-formal.webp" alt="Portrait of Mamidi Nitesh" width="1108" height="1420" decoding="async" fetchpriority="high"><figcaption>MAMIDI NITESH · B.TECH CSE (AI &amp; ML)</figcaption></figure></div></div></section>
 <section id="about" class="page view" tabindex="-1" aria-label="About"><div class="container"><div class="section-head"><div class="section-kicker">01 / ABOUT</div><h2>Curiosity into<br><span class="accent">working systems.</span></h2><p>A little about the person behind the projects.</p></div><div class="about-grid">
-<div class="profile-panel"><div class="profile-initials"><span>MN</span><img src="assets/images/profile-formal.png" alt="Portrait of Mamidi Nitesh" width="1108" height="1420" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="profile-note">MAMIDI NITESH · AI & ML</div></div>
+<div class="profile-panel"><div class="profile-initials"><span>MN</span><img src="assets/images/profile-formal.webp" alt="Portrait of Mamidi Nitesh" width="1108" height="1420" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="profile-note">MAMIDI NITESH · AI & ML</div></div>
 <div class="about-copy"><p>I'm Mamidi Nitesh, a B.Tech Computer Science student specialising in Artificial Intelligence and Machine Learning. I enjoy building practical software, understanding how systems work under the hood, and experimenting with ideas across AI, backend engineering and security.</p><p>Beyond coursework I work on AI-powered applications, backend services and an experimental security-focused programming language, Frisian / Farisan. This portfolio collects those projects and the research notes behind them, with each one labelled by its real status.</p>
 <div class="facts"><div class="fact"><small>Education</small><strong>B.Tech · CSE (AI & ML)</strong></div><div class="fact"><small>Institution</small><strong>Sri Chaitanya Institute of Technology & Research</strong></div><div class="fact"><small>University</small><strong>JNTUH</strong></div><div class="fact"><small>Expected graduation</small><strong>2027</strong></div></div>
 <div class="tags" style="margin-top:18px"><span class="tag">AI Systems</span><span class="tag">Backend Development</span><span class="tag">Android</span><span class="tag">Language Design</span></div></div></div></div></section>
@@ -196,7 +206,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 /* ===== HERO UNIVERSE: projected 3D sphere, rings, linked points, mouse steering ===== */
 (()=>{
   const c=document.getElementById('orbit'),g=c.getContext('2d');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=innerWidth<700,N=mob?80:220;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=innerWidth<700,N=mob?60:110;
   const pts=[],links=[];
   for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;pts.push({x:Math.cos(a)*r,y:y,z:Math.sin(a)*r,p:i%4===0,sx:0,sy:0,sz:0});}
   for(let i=0;i<N;i++){let b1=-1,b2=-1,d1=9,d2=9;const p=pts[i];
@@ -208,7 +218,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   let S=0,R=0,dpr=1,glow=null,disc=null,run=false,raf=0,last=0,yaw=0,mx=0,my=0,tx=0,ty=0,cyw=1,syw=0,cp=1,sp=0,ox=0,oy=0,oz=0;
   function rot(px,py,pz){const x1=px*cyw+pz*syw,z1=-px*syw+pz*cyw,y1=py*cp-z1*sp,z2=py*sp+z1*cp,k=3.2/(3.2+z2*.45);ox=S/2+x1*R*k;oy=S/2+y1*R*k;oz=z2;}
   function ringPt(r,t){const px=r.r*Math.cos(t),pz=r.r*Math.sin(t),ct=Math.cos(r.tilt),st=Math.sin(r.tilt),py2=-pz*st,pz2=pz*ct,cs=Math.cos(r.s),ss=Math.sin(r.s);rot(px*cs+pz2*ss,py2,-px*ss+pz2*cs);}
-  function size(){dpr=Math.min(devicePixelRatio||1,mob?1.5:2);S=c.clientWidth;R=S*.25;c.width=c.height=S*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+  function size(){dpr=Math.min(devicePixelRatio||1,mob?1:1.25);S=c.clientWidth;R=S*.25;c.width=c.height=S*dpr;g.setTransform(dpr,0,0,dpr,0,0);
     glow=g.createRadialGradient(S/2,S/2,R*.4,S/2,S/2,S*.5);glow.addColorStop(0,'rgba(52,120,255,.22)');glow.addColorStop(.55,'rgba(168,85,247,.08)');glow.addColorStop(1,'rgba(5,7,19,0)');
     disc=g.createRadialGradient(S/2-R*.4,S/2-R*.4,R*.05,S/2,S/2,R*1.05);disc.addColorStop(0,'rgba(150,240,255,.5)');disc.addColorStop(.45,'rgba(52,120,255,.22)');disc.addColorStop(1,'rgba(8,13,28,.85)');draw(0);}
   const COL=[['rgba(0,229,255,.16)','rgba(0,229,255,.4)','rgba(0,229,255,.7)','rgba(150,250,255,.95)'],['rgba(168,85,247,.2)','rgba(168,85,247,.45)','rgba(190,130,255,.75)','rgba(225,190,255,.95)']];
@@ -239,7 +249,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
     for(let i=0;i<N;i++){const p=pts[i];if(p.sz<0)continue;const d=(p.sx-px)**2+(p.sy-py)**2;if(d<bd){bd=d;best=i;}}
     const s0=pts[best],d=PD[pi];for(let i=0;i<N;i++){const q=pts[i];d[i]=Math.acos(Math.max(-1,Math.min(1,s0.x*q.x+s0.y*q.y+s0.z*q.z)));}
     PT[pi]=0;pi=(pi+1)%PN;}
-  c.addEventListener('pointerdown',pulse);
+  document.getElementById('portrait').addEventListener('pointerdown',pulse);
   document.addEventListener('viewchange',e=>{if(e.detail==='home'){size();start();}else stop();});
   document.addEventListener('visibilitychange',()=>{document.hidden?stop():(home.classList.contains('active')&&start());});
   addEventListener('resize',()=>{if(home.classList.contains('active'))size();});
